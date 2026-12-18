@@ -1,58 +1,57 @@
 
-# RuangDana - Development Progress
+# PROGRESS
 
-## 1. Status Proyek
+## Status Proyek
+Tahap persiapan dan penyesuaian pembagian tanggung jawab.
 
-Status: Tahap persiapan dan penyesuaian arsitektur.
+## 1. Identitas dan Perencanaan
+- [x] Nama aplikasi RuangDana ditetapkan.
+- [x] Slogan dan identitas visual ditentukan.
+- [x] Fitur utama aplikasi direncanakan.
+- [x] Teknologi wajib ditentukan.
+- [x] Pembagian tanggung jawab Erwin dan Fifi disepakati.
 
 ## 2. Teknologi
-
-- [x] Vue.js ditetapkan sebagai frontend.
-- [x] Hono ditetapkan sebagai backend.
+- [x] Vue.js ditetapkan untuk frontend.
+- [x] Hono ditetapkan untuk backend.
 - [x] Cloudflare Workers ditetapkan sebagai runtime backend.
 - [x] Cloudflare D1 ditetapkan sebagai database.
-- [ ] Setup Vue.js.
-- [ ] Setup Hono dan Cloudflare Workers.
-- [ ] Setup Cloudflare D1.
-- [ ] Integrasi frontend dan backend.
+- [ ] Persiapan dan konfigurasi lingkungan pengembangan.
+- [ ] Integrasi seluruh teknologi.
 
-## 3. Frontend
+## 3. Frontend (Fifi)
+- [x] Pembuatan awal navbar.
+- [x] Pembuatan awal hero section.
+- [ ] Penyesuaian struktur frontend ke Vue.js.
+- [ ] Pengembangan halaman dan komponen aplikasi.
+- [ ] Integrasi frontend dengan API.
 
-- [x] Konsep identitas visual RuangDana ditentukan.
-- [x] Navbar awal dibuat menggunakan HTML dan CSS.
-- [ ] Migrasi navbar ke komponen Vue.
-- [ ] Halaman Login.
-- [ ] Halaman Register.
-- [ ] Dashboard.
-- [ ] Halaman ruang keuangan.
-- [ ] Halaman transaksi.
+## 4. Backend dan Database (Erwin)
+- [ ] Persiapan Hono dan Cloudflare Workers.
+- [ ] Konfigurasi Cloudflare D1.
+- [ ] Perancangan struktur tabel database.
+- [ ] Pembuatan API.
+- [ ] Pengembangan autentikasi dan otorisasi.
+- [ ] Pengembangan fitur ruang keuangan.
+- [ ] Pengembangan fitur transaksi dan perhitungan saldo.
 
-## 4. Backend dan Database
-
-- [ ] Konfigurasi Hono.
-- [ ] Konfigurasi Cloudflare Workers.
-- [ ] Pembuatan database D1.
-- [ ] Pembuatan tabel database.
-- [ ] API autentikasi.
-- [ ] API ruang keuangan.
-- [ ] API anggota.
-- [ ] API transaksi.
-
-## 5. Kolaborasi
-
+## 5. Kolaborasi GitHub
 - [x] Repository GitHub dibuat.
 - [x] Branch develop tersedia.
 - [x] Branch feature/index-erwin tersedia.
 - [x] Branch feature/index-fifi tersedia.
-- [ ] Dokumentasi bersama selesai.
-- [ ] Integrasi pekerjaan Erwin dan Fifi.
+- [x] Dokumentasi proyek dibuat di folder docs.
+- [x] Dokumentasi awal diunggah ke branch develop.
+- [ ] Integrasi pekerjaan frontend dan backend.
+- [ ] Pengujian aplikasi secara menyeluruh.
 
 ## 6. Catatan
+- Erwin bertanggung jawab utama pada backend dan database.
+- Fifi bertanggung jawab utama pada frontend.
+- Erwin dan Fifi tetap saling menjelaskan dan membantu.
+- Keduanya diharapkan memahami keseluruhan sistem.
+- Navbar Erwin dan hero section Fifi merupakan pekerjaan awal sebelum penyesuaian ke Vue.js.
+- Pembagian tugas terbaru telah disepakati dan menjadi acuan pengembangan selanjutnya.
 
-Pekerjaan awal navbar sudah dibuat pada branch feature/index-erwin.
-
-Fifi telah mengerjakan hero section pada branch feature/index-fifi.
-
-Pekerjaan kedua anggota belum digabungkan ke develop pada saat dokumentasi ini dibuat.
-
-Dokumentasi ini diperbarui setiap kali ada perkembangan atau perubahan penting.
+## Status Terakhir
+Dokumentasi proyek telah diperbarui untuk mencerminkan pembagian tanggung jawab terbaru.

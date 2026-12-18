@@ -1,66 +1,50 @@
 
-# RuangDana - Task Board
+# TASK BOARD
 
-## 1. Anggota Tim
+## Pembagian Tanggung Jawab
 
-| Anggota | Tanggung Jawab Utama |
-|---|---|
-| Erwin | Frontend Development |
-| Fifi | Backend dan Database Development |
-
-## 2. Pembagian Tugas
-
-### Erwin - Frontend
-
-- Menyiapkan struktur frontend Vue.js.
-- Membuat komponen Navbar.
-- Membuat halaman Beranda.
-- Membuat halaman Login dan Register.
-- Membuat Dashboard.
-- Membuat tampilan ruang keuangan.
-- Membuat tampilan transaksi.
-- Mengatur CSS dan responsivitas.
-- Mengintegrasikan frontend dengan API Hono.
-
-### Fifi - Backend dan Database
-
-- Menyiapkan backend menggunakan Hono.
+### Erwin: Backend & Database
+Tanggung jawab utama:
+- Membangun backend menggunakan Hono.
 - Mengatur Cloudflare Workers.
-- Menyiapkan Cloudflare D1.
-- Membuat struktur tabel database.
-- Membuat API autentikasi.
-- Membuat API ruang keuangan.
-- Membuat API anggota.
-- Membuat API transaksi.
-- Mengatur komunikasi backend dengan database.
+- Membuat dan mengelola database Cloudflare D1.
+- Membuat API untuk kebutuhan aplikasi.
+- Mengembangkan logika autentikasi dan otorisasi.
+- Mengelola ruang keuangan, anggota, dan transaksi.
+- Memastikan perhitungan saldo berjalan dengan benar.
+- Menghubungkan backend dengan database.
 
-## 3. Pengerjaan Bersama
+### Fifi: Frontend
+Tanggung jawab utama:
+- Membangun frontend menggunakan Vue.js.
+- Membuat tampilan dan komponen antarmuka.
+- Mengembangkan halaman dan navigasi aplikasi.
+- Membuat formulir dan interaksi pengguna.
+- Menampilkan data dari API.
+- Mengintegrasikan frontend dengan backend.
 
-Kedua anggota bertanggung jawab untuk:
+## Kolaborasi Bersama
 
-- Memahami teknologi yang digunakan.
-- Melakukan review kode satu sama lain.
-- Menguji fitur aplikasi.
-- Memperbaiki bug.
-- Mengintegrasikan frontend dan backend.
-- Menyiapkan deployment.
-- Memahami keseluruhan sistem untuk presentasi.
+Erwin dan Fifi tetap bekerja sama dalam:
+- Memahami keseluruhan sistem RuangDana.
+- Membahas kebutuhan dan rancangan fitur.
+- Menentukan format komunikasi API.
+- Saling menjelaskan hasil pekerjaan.
+- Membantu ketika salah satu mengalami kesulitan.
+- Menguji fitur dari frontend hingga database.
+- Melakukan integrasi dan evaluasi aplikasi.
 
-## 4. Pola Kolaborasi
+## Aturan Kerja
 
-- Erwin dan Fifi bekerja menggunakan laptop masing-masing.
-- Setiap anggota menggunakan feature branch sendiri.
-- Perubahan digabungkan ke develop setelah diperiksa.
-- Main digunakan untuk versi stabil.
-- Setiap tahapan perlu dipahami dan diuji sebelum melanjutkan.
+1. Setiap anggota memiliki tanggung jawab utama masing-masing.
+2. Fokus pekerjaan utama tidak boleh terus-menerus terganggu oleh pekerjaan anggota lain.
+3. Saling membantu dan menjelaskan tetap menjadi bagian dari proses belajar.
+4. Keduanya harus memahami alur keseluruhan aplikasi.
+5. Perubahan tugas dan keputusan penting harus dicatat dalam dokumentasi.
 
-## 5. Aturan Pembelajaran
+## Strategi Git
 
-- Tidak hanya membagikan hasil kode, tetapi juga menjelaskan cara kerjanya.
-- Kedua anggota harus memahami bagian yang dikerjakan anggota lainnya.
-- Pembagian tanggung jawab tidak membatasi anggota untuk mempelajari teknologi lain.
-- Jika ada perubahan tugas, dokumentasi ini harus diperbarui.
-
-## 6. Status
-
-Pembagian tanggung jawab awal telah disepakati.
+- main: versi stabil proyek.
+- develop: branch integrasi.
+- feature branches: tempat pengembangan masing-masing anggota.
+- Perubahan diintegrasikan melalui develop sebelum masuk ke main.

@@ -1,60 +1,74 @@
 
-# RuangDana - Project Decisions
+# DECISIONS
+
+Dokumen ini mencatat keputusan penting yang telah disepakati dalam pengembangan RuangDana.
 
 ## 1. Identitas Proyek
-
 - Nama aplikasi: RuangDana.
 - Slogan: Atur bersama, tumbuh bersama.
-- Karakter desain: Modern dan ramah.
 - Bahasa aplikasi: Indonesia.
 - Mata uang: Rupiah (IDR).
+- Karakter desain: Modern dan ramah.
 
-## 2. Keputusan Teknologi
-
+## 2. Teknologi
 Teknologi wajib:
-
-- Vue.js untuk frontend.
-- Hono untuk backend.
-- Cloudflare Workers untuk menjalankan backend.
-- Cloudflare D1 untuk database.
+- Vue.js sebagai frontend.
+- Hono sebagai backend.
+- Cloudflare Workers sebagai runtime backend.
+- Cloudflare D1 sebagai database.
 
 Teknologi pendukung:
+- Vite.
+- HTML, CSS, JavaScript, dan SQL.
 
-- Vite sebagai build tool.
-- HTML, CSS, dan JavaScript untuk pengembangan frontend.
-- SQL untuk pengelolaan database.
+Keputusan tambahan:
+- Tidak menggunakan Drizzle ORM pada tahap awal.
+- Tidak menambahkan library atau framework yang tidak diperlukan.
+- Mengutamakan teknologi wajib dari dosen.
 
-Drizzle ORM dan library tambahan lainnya tidak digunakan pada tahap awal kecuali ada kebutuhan yang jelas.
-
-## 3. Keputusan Fitur
-
-- Pengguna dapat mendaftar dan login.
-- Pengguna dapat membuat beberapa ruang keuangan.
-- Setiap ruang memiliki anggota dan hak akses.
-- Terdapat peran admin dan anggota.
-- Pengguna dapat mencatat pemasukan dan pengeluaran.
+## 3. Fitur Utama
+- Registrasi dan login pengguna.
+- Membuat beberapa ruang keuangan.
+- Mengundang dan mengelola anggota.
+- Hak akses admin dan anggota.
+- Mencatat pemasukan dan pengeluaran.
+- Menampilkan saldo dan riwayat transaksi.
 - Saldo awal setiap ruang adalah Rp0.
 - Saldo dihitung dari total pemasukan dikurangi total pengeluaran.
-- Riwayat transaksi dapat dilihat oleh anggota sesuai hak aksesnya.
 
-## 4. Keputusan Kolaborasi
+## 4. Pembagian Tanggung Jawab
 
-- Erwin bertanggung jawab utama pada frontend.
-- Fifi bertanggung jawab utama pada backend dan database.
-- Keduanya wajib memahami keseluruhan aplikasi.
-- Pekerjaan dilakukan pada branch masing-masing.
-- develop menjadi branch integrasi.
-- main menjadi branch versi stabil.
-- Perubahan penting dicatat dalam dokumentasi.
+### Erwin: Backend dan Database
+- Mengembangkan backend menggunakan Hono.
+- Mengelola Cloudflare Workers.
+- Merancang dan mengelola Cloudflare D1.
+- Membuat API dan logika aplikasi.
+- Mengelola autentikasi, otorisasi, ruang keuangan, dan transaksi.
 
-## 5. Prinsip Pengembangan
+### Fifi: Frontend
+- Mengembangkan frontend menggunakan Vue.js.
+- Membuat tampilan dan komponen antarmuka.
+- Mengembangkan halaman, formulir, dan interaksi pengguna.
+- Menghubungkan frontend dengan API.
+- Menampilkan data dari backend.
 
-- Mengutamakan kesederhanaan.
-- Tidak menambahkan teknologi tanpa kebutuhan yang jelas.
-- Mempelajari kode sebelum menggunakannya.
-- Menguji setiap fitur sebelum melanjutkan.
-- Menjaga komunikasi dan konsistensi dokumentasi.
+## 5. Prinsip Kolaborasi
+- Erwin dan Fifi memiliki fokus pekerjaan utama masing-masing.
+- Keduanya tetap saling menjelaskan hasil pekerjaan.
+- Keduanya saling membantu ketika mengalami kesulitan.
+- Keduanya harus memahami keseluruhan sistem RuangDana.
+- Pengembangan dilakukan secara bertahap.
+- Perubahan keputusan penting harus diperbarui dalam dokumentasi.
 
-## 6. Status Keputusan
+## 6. Strategi Git
+- main digunakan untuk versi stabil.
+- develop digunakan untuk integrasi pekerjaan.
+- feature branches digunakan untuk pengembangan fitur.
+- Perubahan diintegrasikan melalui develop sebelum masuk ke main.
 
-Keputusan di atas merupakan kesepakatan awal tim dan dapat diperbarui melalui diskusi bersama.
+## 7. Prinsip Pengembangan
+- Mengutamakan kesederhanaan dan kemudahan pemahaman.
+- Menghindari teknologi tambahan yang tidak diperlukan.
+- Memahami kode, bukan sekadar menyalin.
+- Menguji fitur sebelum integrasi.
+- Menjaga komunikasi dan dokumentasi bersama.
