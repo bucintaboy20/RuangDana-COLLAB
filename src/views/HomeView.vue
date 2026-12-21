@@ -1,0 +1,78 @@
+<script setup>
+const judul = 'Atur Bersama, Tumbuh Bersama'
+
+const deskripsi =
+  'Kelola keuangan bersama pasangan, keluarga, dan teman dalam satu ruang yang lebih mudah dan transparan.'
+</script>
+
+<template>
+  <main class="hero">
+    <div class="hero-content">
+      <h1>{{ judul }}</h1>
+
+      <p>{{ deskripsi }}</p>
+
+      <div class="hero-actions">
+        <a href="#fitur" class="btn-primary">
+          Pelajari Fitur
+        </a>
+
+        <a href="#" class="btn-secondary">
+          Mulai Sekarang
+        </a>
+      </div>
+    </div>
+  </main>
+</template>
+
+<style scoped>
+.hero {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 7%;
+  text-align: center;
+  background: #f5f7f3;
+}
+
+.hero-content {
+  max-width: 750px;
+}
+
+h1 {
+  color: #214c40;
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+p {
+  color: #26352f;
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+a {
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+}
+
+.btn-primary {
+  background: #214c40;
+  color: white;
+}
+
+.btn-secondary {
+  border: 1px solid #214c40;
+  color: #214c40;
+}
+</style>
