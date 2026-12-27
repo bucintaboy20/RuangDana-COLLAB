@@ -1,12 +1,13 @@
 <script setup>
+import AboutSection from '../components/home/Aboutsection.vue'
+import FeaturesSection from '../components/home/FeaturesSection.vue'
 const judul = 'Atur Bersama, Tumbuh Bersama'
-
 const deskripsi =
   'Kelola keuangan bersama pasangan, keluarga, dan teman dalam satu ruang yang lebih mudah dan transparan.'
-</script>
 
+</script>
 <template>
-  <main class="hero">
+<main class="hero" id="beranda">
     <div class="hero-content">
       <h1>{{ judul }}</h1>
 
@@ -23,6 +24,14 @@ const deskripsi =
       </div>
     </div>
   </main>
+
+  <AboutSection
+    judul="Tentang RuangDana"
+    deskripsi="RuangDana merupakan aplikasi pengelolaan keuangan yang membantu pengguna mencatat dan memantau keuangan pribadi maupun bersama dalam satu platform.
+Melalui fitur Dompet Pribadi dan Ruang Kolaborasi, pengguna dapat mengelola pemasukan, pengeluaran, serta laporan keuangan secara lebih mudah, terorganisir, dan transparan.
+Atur bersama, tumbuh bersama."
+  />
+  <FeaturesSection />
 </template>
 
 <style scoped>
