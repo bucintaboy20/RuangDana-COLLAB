@@ -26,15 +26,48 @@ Keputusan tambahan:
 - Tidak menambahkan library atau framework yang tidak diperlukan.
 - Mengutamakan teknologi wajib dari dosen.
 
+
 ## 3. Fitur Utama
-- Registrasi dan login pengguna.
-- Membuat beberapa ruang keuangan.
-- Mengundang dan mengelola anggota.
-- Hak akses admin dan anggota.
-- Mencatat pemasukan dan pengeluaran.
-- Menampilkan saldo dan riwayat transaksi.
-- Saldo awal setiap ruang adalah Rp0.
+
+### A. Autentikasi Pengguna
+- Pengguna dapat melakukan registrasi dan login.
+- Setiap akun yang berhasil didaftarkan otomatis memiliki satu dompet pribadi.
+
+### B. Dompet Pribadi
+- Setiap pengguna memiliki buku kas pribadi yang terpisah dari ruang kolaborasi.
+- Pengguna dapat mencatat pemasukan dan pengeluaran pribadi.
+- Setiap transaksi memiliki nominal, kategori, tanggal, dan keterangan.
+- Pengguna dapat melihat, mengedit, dan menghapus transaksi pribadi.
+- Pengguna dapat melihat riwayat dan laporan keuangan pribadi.
+- Data dompet pribadi hanya dapat diakses oleh pemilik akun.
+
+### C. Ruang Kolaborasi
+- Pengguna dapat membuat beberapa ruang keuangan bersama.
+- Setiap ruang memiliki kode unik untuk bergabung.
+- Pengguna harus memasukkan kode yang sesuai untuk bergabung ke ruang.
+- Pengguna dapat melihat daftar ruang yang diikuti.
+- Setiap ruang memiliki pembuat atau admin.
+- Admin dapat mengelola anggota dan menghapus ruang.
+- Anggota biasa tidak memiliki hak untuk mengelola anggota atau menghapus ruang.
+
+### D. Transaksi Ruang Kolaborasi
+- Semua anggota ruang dapat melihat transaksi bersama.
+- Semua anggota dapat menambahkan pemasukan dan pengeluaran.
+- Setiap transaksi memiliki nominal, kategori, tanggal, dan keterangan.
+- Ruang memiliki riwayat transaksi dan saldo bersama.
+- Hak edit dan hapus transaksi bersama mengikuti aturan akses yang akan ditetapkan lebih lanjut.
+
+### E. Laporan Keuangan
+- Menampilkan laporan pemasukan dan pengeluaran dompet pribadi.
+- Menampilkan laporan pemasukan dan pengeluaran setiap ruang kolaborasi.
+- Menampilkan ringkasan saldo dan riwayat transaksi berdasarkan periode.
+- Laporan pribadi dan laporan kolaborasi ditampilkan secara terpisah.
+
+### F. Aturan Perhitungan Keuangan
+- Saldo awal dompet pribadi adalah Rp0.
+- Saldo awal setiap ruang kolaborasi adalah Rp0.
 - Saldo dihitung dari total pemasukan dikurangi total pengeluaran.
+- Data dompet pribadi dan ruang kolaborasi tidak boleh tercampur.
 
 ## 4. Pembagian Tanggung Jawab
 
