@@ -1,4 +1,3 @@
-
 # DECISIONS
 
 Dokumen ini mencatat keputusan penting yang telah disepakati dalam pengembangan RuangDana.
@@ -9,6 +8,7 @@ Dokumen ini mencatat keputusan penting yang telah disepakati dalam pengembangan 
 - Bahasa aplikasi: Indonesia.
 - Mata uang: Rupiah (IDR).
 - Karakter desain: Modern dan ramah.
+- Fokus ruang kolaborasi: membantu pasangan, khususnya pasangan yang sedang mempersiapkan pernikahan, mencatat dan memantau tabungan serta pengeluaran bersama.
 
 ## 2. Teknologi
 Teknologi wajib:
@@ -25,7 +25,7 @@ Keputusan tambahan:
 - Tidak menggunakan Drizzle ORM pada tahap awal.
 - Tidak menambahkan library atau framework yang tidak diperlukan.
 - Mengutamakan teknologi wajib dari dosen.
-
+- Fitur realtime direncanakan menggunakan WebSocket dengan Cloudflare Durable Objects, sementara Cloudflare D1 tetap menjadi penyimpanan data utama.
 
 ## 3. Fitur Utama
 
@@ -37,37 +37,59 @@ Keputusan tambahan:
 - Setiap pengguna memiliki buku kas pribadi yang terpisah dari ruang kolaborasi.
 - Pengguna dapat mencatat pemasukan dan pengeluaran pribadi.
 - Setiap transaksi memiliki nominal, kategori, tanggal, dan keterangan.
-- Pengguna dapat melihat, mengedit, dan menghapus transaksi pribadi.
+- Pemilik dapat melihat, mengedit, dan menghapus transaksi pribadi.
 - Pengguna dapat melihat riwayat dan laporan keuangan pribadi.
 - Data dompet pribadi hanya dapat diakses oleh pemilik akun.
 
 ### C. Ruang Kolaborasi
 - Pengguna dapat membuat beberapa ruang keuangan bersama.
-- Setiap ruang memiliki kode unik untuk bergabung.
+- Ruang kolaborasi terutama ditujukan untuk pasangan yang mempersiapkan pernikahan dan ingin mengelola tabungan nikah bersama.
+- Setiap ruang memiliki kode undangan unik untuk bergabung.
 - Pengguna harus memasukkan kode yang sesuai untuk bergabung ke ruang.
 - Pengguna dapat melihat daftar ruang yang diikuti.
-- Setiap ruang memiliki pembuat atau admin.
-- Admin dapat mengelola anggota dan menghapus ruang.
+- Setiap ruang memiliki satu atau lebih admin.
+- Admin dapat mengelola anggota, mengangkat admin lain, dan menghapus ruang.
 - Anggota biasa tidak memiliki hak untuk mengelola anggota atau menghapus ruang.
+- Semua anggota aktif dapat melihat saldo dan riwayat transaksi ruang.
+- Anggota boleh keluar dari ruang.
+- Anggota yang keluar tidak lagi dapat mengakses ruang, tetapi transaksi yang pernah dibuatnya tetap menjadi bagian dari riwayat ruang.
+- Admin terakhir harus mengangkat anggota aktif lain menjadi admin sebelum keluar dari ruang.
 
 ### D. Transaksi Ruang Kolaborasi
-- Semua anggota ruang dapat melihat transaksi bersama.
-- Semua anggota dapat menambahkan pemasukan dan pengeluaran.
+- Semua anggota aktif dapat melihat seluruh transaksi bersama.
+- Semua anggota aktif dapat menambahkan pemasukan dan pengeluaran.
+- Pembuat transaksi dapat mengedit dan menghapus transaksi yang dibuatnya sendiri.
+- Admin dapat mengedit dan menghapus seluruh transaksi dalam ruang.
+- Anggota biasa tidak dapat mengedit atau menghapus transaksi yang dibuat anggota lain.
 - Setiap transaksi memiliki nominal, kategori, tanggal, dan keterangan.
+- Setiap transaksi mencatat identitas pembuat, pengubah terakhir, waktu pembuatan, dan waktu perubahan.
+- Backend wajib memeriksa keanggotaan aktif serta hak akses sebelum mengizinkan perubahan atau penghapusan transaksi.
 - Ruang memiliki riwayat transaksi dan saldo bersama.
-- Hak edit dan hapus transaksi bersama mengikuti aturan akses yang akan ditetapkan lebih lanjut.
 
-### E. Laporan Keuangan
+### E. Sinkronisasi Realtime
+- Perubahan transaksi ruang, termasuk penambahan, pengeditan, dan penghapusan, harus diberitahukan kepada anggota lain yang sedang membuka ruang.
+- Tampilan saldo dan riwayat transaksi anggota lain diperbarui setelah perubahan berhasil disimpan.
+- Cloudflare D1 menjadi sumber data utama.
+- WebSocket digunakan untuk menyampaikan pemberitahuan perubahan. Jika koneksi terputus, aplikasi dapat mengambil ulang data terbaru melalui API.
+
+### F. Laporan Keuangan
 - Menampilkan laporan pemasukan dan pengeluaran dompet pribadi.
 - Menampilkan laporan pemasukan dan pengeluaran setiap ruang kolaborasi.
 - Menampilkan ringkasan saldo dan riwayat transaksi berdasarkan periode.
 - Laporan pribadi dan laporan kolaborasi ditampilkan secara terpisah.
 
-### F. Aturan Perhitungan Keuangan
+### G. Aturan Perhitungan Keuangan
 - Saldo awal dompet pribadi adalah Rp0.
 - Saldo awal setiap ruang kolaborasi adalah Rp0.
 - Saldo dihitung dari total pemasukan dikurangi total pengeluaran.
 - Data dompet pribadi dan ruang kolaborasi tidak boleh tercampur.
+
+### H. Penghapusan Ruang
+- Hanya admin aktif yang dapat menghapus ruang.
+- Sistem harus meminta konfirmasi sebelum penghapusan.
+- Penghapusan ruang bersifat permanen.
+- Penghapusan ruang menghapus data anggota dan transaksi yang terkait dengan ruang tersebut.
+- Penghapusan ruang tidak boleh menghapus dompet pribadi maupun transaksi pribadi anggota.
 
 ## 4. Pembagian Tanggung Jawab
 
