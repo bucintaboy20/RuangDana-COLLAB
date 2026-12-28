@@ -20,10 +20,10 @@ const menu = [
       </a>
     </nav>
 
-    <div class="auth">
-      <a href="#">Masuk</a>
-      <a href="#" class="register">Daftar</a>
-    </div>
+   <div class="auth">
+    <RouterLink to="/login">Masuk</RouterLink>
+    <RouterLink to="/register" class="register">Daftar</RouterLink>
+  </div>
   </header>
 </template>
 

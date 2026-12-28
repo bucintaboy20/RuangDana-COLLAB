@@ -1,13 +1,15 @@
 <script setup>
 import AboutSection from '../components/home/Aboutsection.vue'
 import FeaturesSection from '../components/home/FeaturesSection.vue'
+import Navbar from '../components/layout/Navbar.vue'
 const judul = 'Atur Bersama, Tumbuh Bersama'
 const deskripsi =
   'Kelola keuangan bersama pasangan, keluarga, dan teman dalam satu ruang yang lebih mudah dan transparan.'
 
 </script>
 <template>
-<main class="hero" id="beranda">
+  <Navbar />
+  <main class="hero" id="beranda">
     <div class="hero-content">
       <h1>{{ judul }}</h1>
 
@@ -18,9 +20,9 @@ const deskripsi =
           Pelajari Fitur
         </a>
 
-        <a href="#" class="btn-secondary">
+        <RouterLink to="/register" class="btn-secondary">
           Mulai Sekarang
-        </a>
+        </RouterLink>
       </div>
     </div>
   </main>
