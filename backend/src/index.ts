@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
 
-const app = new Hono()
+const app = new Hono<{ Bindings: Env }>()
 
 app.get('/', (c) => {
   return c.json({
@@ -53,6 +53,17 @@ if (
     message: 'Data transaksi berhasil diterima!',
     status: 'success',
     data: body
+  })
+})
+
+app.get('/api/db-test', async (c) => {
+  const result = await c.env.DB.prepare(
+    'SELECT 1 AS test'
+  ).first()
+
+  return c.json({
+    message: 'Koneksi D1 berhasil!',
+    data: result
   })
 })
 
